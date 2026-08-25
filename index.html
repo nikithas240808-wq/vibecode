@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5efe5">
+  <meta name="description" content="Morrow is a beautifully simple calendar for your everyday rhythm.">
+  <title>Morrow | Personal Calendar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="logo" href="#"><span class="logo-sun">✳</span><span>morrow</span></a>
+    <div class="topbar-center"><span class="live-dot"></span><span id="todayLabel">Tuesday, August 25, 2026</span></div>
+    <div class="top-actions"><button class="ghost-button" id="todayButton">Today</button><button class="round-button" id="settingsButton" aria-label="Toggle color theme" title="Toggle color theme">◐</button><button class="avatar" aria-label="Profile">AM</button></div>
+  </header>
+  <div class="page-shell">
+    <main class="content">
+      <section class="hero-row">
+        <div><span class="kicker">My calendar</span><h1 id="monthTitle">August <em>2026</em></h1></div>
+        <div class="hero-actions"><label class="search"><span>⌕</span><input id="searchInput" type="search" placeholder="Find an event" aria-label="Find an event"></label><button class="add-button" id="addButton">Add event <span>+</span></button></div>
+      </section>
+      <section class="calendar-wrap">
+        <div class="calendar-head"><div class="nav-arrows"><button class="arrow" id="prevMonth" aria-label="Previous month">←</button><button class="arrow" id="nextMonth" aria-label="Next month">→</button></div><div class="tabs"><button class="tab active" data-view="month">Calendar</button><button class="tab" data-view="agenda">Agenda</button></div></div>
+        <div id="monthView"><div class="weekdays"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div><div class="calendar-grid" id="calendarGrid"></div></div>
+        <div class="agenda-view hidden" id="agendaView"><div id="agendaList"></div></div>
+      </section>
+    </main>
+    <aside class="right-rail">
+      <div class="rail-top"><span class="kicker">A little ahead</span><span class="count" id="eventCount">0</span></div>
+      <h2>Next up</h2><p class="rail-intro">The days ahead, gathered in one place.</p>
+      <div class="next-list" id="nextList"></div>
+      <div class="quote"><span>“</span><p>There is always time for the things that matter.</p><small>— Morrow note</small></div>
+    </aside>
+  </div>
+  <div class="modal hidden" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-card"><div class="modal-top"><div><span class="kicker">Make a mark</span><h2 id="modalTitle">New event</h2></div><button class="close" id="closeModal" aria-label="Close">×</button></div><form id="eventForm"><input type="hidden" id="eventId"><label>Title<input id="eventTitle" required maxlength="70" placeholder="What is happening?"></label><div class="two-fields"><label>Date<input id="eventDate" type="date" required></label><label>Time<input id="eventTime" type="time"></label></div><label>Note <span>(optional)</span><textarea id="eventNote" rows="3" placeholder="A detail worth remembering"></textarea><div class="modal-footer"><button type="button" class="cancel" id="cancelModal">Cancel</button><button type="submit" class="save">Save event</button></div></form></div></div>
+  <script src="app.js"></script>
+</body>
+</html>
